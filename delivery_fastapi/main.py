@@ -3,8 +3,10 @@ from sqlalchemy import Column, Integer, String, Float, ForeignKey, create_engine
 from sqlalchemy.orm import relationship, sessionmaker, declarative_base, Session
 
 # === Database Setup ===
-DATABASE_URL = "sqlite:///./delivery.db"
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+# Replace with your actual Postgres credentials
+DATABASE_URL = "postgresql://postgres:yourpassword@localhost:5433/delivery"
+
+engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
